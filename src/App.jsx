@@ -18,34 +18,51 @@ const services = [
   {
     number: '01',
     title: 'Website development',
-    description: 'A thoughtful, responsive website that gives your business a clear and credible home online.',
+    description: 'A thoughtful, responsive website that gives your business a clear and credible home online. From $500.',
     offerings: ['Business websites', 'Landing pages', 'Website redesigns', 'Responsive layouts'],
     icon: 'window',
   },
   {
     number: '02',
-    title: 'Full-stack applications',
-    description: 'Purpose-built web applications shaped around the way your team and customers work.',
+    title: 'Dashboards & internal tools',
+    description: 'Purpose-built web applications shaped around the way your team and customers work. From $550.',
     offerings: ['Admin dashboards', 'Management tools', 'Database integration', 'REST APIs'],
     icon: 'layers',
   },
   {
     number: '03',
-    title: 'AI-powered features',
-    description: 'Practical AI capabilities explored carefully and integrated around a real use case.',
-    offerings: ['LLM API integration', 'Document assistants', 'RAG and semantic search', 'AI workflows'],
+    title: 'APIs & Python backends',
+    description: 'Django REST and FastAPI backends with authentication, PostgreSQL, Docker, tests and documentation. From $300.',
+    offerings: ['Django REST APIs', 'FastAPI services', 'JWT authentication', 'PostgreSQL & Docker'],
     icon: 'sparkles',
   },
   {
     number: '04',
-    title: 'Python backend & automation',
-    description: 'Reliable backend foundations and small automations that reduce repetitive work.',
-    offerings: ['Python and Django', 'Backend APIs', 'Data processing', 'Workflow automation'],
+    title: 'Bug fixes, automation & AI features',
+    description: 'Django/FastAPI fixes, Python automation and practical Gemini/LLM integrations. Paid trial tasks from $100.',
+    offerings: ['Bug fixes & small features', 'Excel/CSV automation', 'Gemini/LLM API integration', 'Data processing'],
     icon: 'terminal',
   },
 ];
 
 const projects = [
+  {
+    id: 'machineguard-ai',
+    name: 'MachineGuard AI — Industrial Monitoring Platform',
+    kind: 'Full-stack project',
+    status: 'Private repo',
+    description: 'Async FastAPI backend with PostgreSQL, Alembic migrations and automated tests, plus a React frontend for industrial machine monitoring.',
+    details: 'A production-style monitoring platform: modular async FastAPI services, SQLAlchemy 2.0 with asyncpg, Pydantic v2 validation, machine CRUD and health-check APIs, and a React monitoring interface. The repository is private; code walkthrough available on request.',
+    features: [
+      'Async FastAPI backend with modular structure and Alembic database migrations',
+      'Machine CRUD REST APIs and health-check endpoints with Pydantic v2 validation',
+      'PostgreSQL data layer using SQLAlchemy 2.0 and asyncpg',
+      'Automated test coverage for core API behaviour',
+      'React frontend for machine monitoring',
+    ],
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React'],
+    visual: 'reporting',
+  },
   {
     id: 'hr-analytics-employee-management',
     name: 'HR Analytics & Employee Management System',
@@ -148,17 +165,17 @@ const projects = [
 
 const processSteps = [
   ['01', 'Discovery', 'Understand your goals, audience, constraints, and the problem the project needs to solve.'],
-  ['02', 'Planning', 'Agree on scope, the essential features, a suitable approach, and delivery milestones.'],
-  ['03', 'Design & development', 'Build the interface, backend, data model, and integrations in clear steps.'],
+  ['02', 'Small paid trial', 'Start with one defined task ($100–250) so you can judge quality before committing to a bigger project.'],
+  ['03', 'Design & development', 'Fixed scope and price in writing, with progress updates every 2 days and evening-IST overlap for US morning reviews.'],
   ['04', 'Testing', 'Review core flows, usability, responsiveness, and relevant security considerations.'],
-  ['05', 'Delivery & support', 'Prepare the agreed handover, deployment, and follow-up support.'],
+  ['05', 'Delivery & support', 'Tested code, handover note, 2 revision rounds and 7 days of free bug fixes on the delivered scope.'],
 ];
 
 const technologyGroups = [
-  { name: 'Backend', items: ['Python', 'Django', 'REST APIs', 'SQL'] },
+  { name: 'Backend', items: ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'Flask', 'REST APIs', 'JWT', 'SQLAlchemy'] },
   { name: 'Frontend', items: ['React', 'JavaScript', 'HTML', 'CSS', 'Bootstrap'] },
   { name: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite', 'SQL Server'] },
-  { name: 'Tools', items: ['Git', 'GitLab', 'GitHub', 'Docker'] },
+  { name: 'Tools', items: ['Git', 'GitLab', 'GitHub', 'Docker', 'Nginx', 'Redis', 'RabbitMQ', 'Prometheus', 'Postman'] },
 ];
 
 const reasons = [
@@ -177,7 +194,10 @@ const faqs = [
   ['Can you work on an existing application?', 'Yes. Share the current setup and the changes you need, and we can discuss a suitable scope.'],
   ['Do you provide backend and API development?', 'Yes. Backend services, database integration, and REST API development are part of my work.'],
   ['Can you integrate AI features into an application?', 'I can discuss practical integrations such as LLM APIs, document assistants, and retrieval-based features. We will agree on scope and feasibility first.'],
-  ['How does project pricing work?', 'Pricing depends on the project scope, features, complexity, and timeline. After understanding the requirements, I can discuss an appropriate estimate.'],
+  ['How does project pricing work?', 'Fixed quote per exact scope before we start. Paid trial tasks start at $100, APIs from $300, websites from $500 and dashboards from $550. Extra features are quoted separately and only built with your approval.'],
+  ['What timezone overlap do you offer?', 'I am in Pune, India (IST). I work async with updates every 2 days and keep evening-IST hours open to overlap US mornings for calls and reviews.'],
+  ['Do you work with agencies or white-label?', 'Yes. I can work under your brand and process on 1–3 week pieces: API endpoints, dashboards, bug fixes and feature work.'],
+  ['How do payments work?', '50% advance to start and 50% on delivery for direct clients, or escrow/milestones on a platform if you prefer. You own the delivered code after full payment.'],
   ['How can I start a project with you?', 'Send a short note about your goals, requirements, and timeline using the contact form or email. I will review it and get back to you.'],
 ];
 
@@ -403,14 +423,14 @@ function App() {
             <div className="hero-copy" data-reveal>
               <div className="availability"><span className="availability-dot" /> Available for freelance projects <span className="availability-divider">/</span> Remote worldwide</div>
               <p className="eyebrow hero-location"><Icon name="pin" size={14} /> Pune, Maharashtra, India</p>
-              <h1>Building digital experiences that <span>move businesses forward.</span></h1>
-              <p className="hero-description">I build modern websites, custom web applications, and AI-powered solutions that help businesses simplify operations, improve customer experiences, and grow online.</p>
+              <h1>I build websites, dashboards and APIs that <span>help businesses work faster.</span></h1>
+              <p className="hero-description">I help agencies, startups and small businesses ship reliable web products: business websites, admin dashboards, REST APIs and practical AI integrations. Production experience at Markytics.AI with 100+ tracked tasks across Django and FastAPI systems.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#contact">Start a project <Icon name="arrow" size={17} /></a>
                 <a className="button button-secondary" href="#projects">Explore my work <Icon name="down" size={17} /></a>
                 <a className="button button-resume" href={resumeUrl} download={resumeFilename} aria-label="Download Shreepad Sharnarthi’s freelance developer resume PDF"><Icon name="down" size={16} /> Download resume</a>
               </div>
-              <div className="hero-note"><span className="note-rule" /> Thoughtful engineering. Clear communication. Useful outcomes.</div>
+              <div className="hero-note"><span className="note-rule" /> 100+ production tasks · Paid trial from $100 · Evening-IST overlap with US mornings</div>
             </div>
 
             <div className="hero-art" data-reveal>
@@ -428,7 +448,7 @@ function App() {
                 </div>
                 <div className="code-window-foot"><span><i /> All systems thoughtful</span><span>REMOTE · WORLDWIDE</span></div>
               </div>
-              <div className="hero-profile-chip"><div className="mini-avatar"><Icon name="user" size={20} /></div><div><strong>Shreepad Sharnarthi</strong><span>Full-Stack & AI Application Developer</span></div><span className="chip-sparkle"><Icon name="sparkles" size={15} /></span></div>
+              <div className="hero-profile-chip"><div className="mini-avatar"><Icon name="user" size={20} /></div><div><strong>Shreepad Sharnarthi</strong><span>Full-Stack Developer — Django, FastAPI, React</span></div><span className="chip-sparkle"><Icon name="sparkles" size={15} /></span></div>
               <div className="hero-floating-tag"><span className="floating-tag-icon"><Icon name="layers" size={16} /></span><span>From idea<br /><b>to application</b></span></div>
               <div className="hero-art-caption"><span className="caption-line" /> Independent developer <span className="caption-separator">·</span> Pune, India</div>
             </div>
@@ -437,7 +457,7 @@ function App() {
         </section>
 
         <section className="technology-strip" aria-label="Core technologies and areas of exploration">
-          <div className="container strip-inner"><span className="strip-label">TOOLS & TECHNOLOGIES</span><div className="strip-tools"><span>Python</span><span>Django</span><span>React</span><span>JavaScript</span><span>PostgreSQL</span><span>MySQL</span><span>REST APIs</span><span>Git</span><span>Docker</span></div></div>
+          <div className="container strip-inner"><span className="strip-label">TOOLS & TECHNOLOGIES</span><div className="strip-tools"><span>Python</span><span>Django</span><span>FastAPI</span><span>React</span><span>JavaScript</span><span>PostgreSQL</span><span>MySQL</span><span>REST APIs</span><span>Git</span><span>Docker</span></div></div>
           <div className="container strip-ai"><span className="ai-label"><Icon name="sparkles" size={14} /> Exploring AI</span><span>LLMs</span><span>Embeddings</span><span>RAG</span><span>Agentic AI</span><small>Learning and building in progress</small></div>
         </section>
 
@@ -467,7 +487,7 @@ function App() {
                 </div>
               </div>
             </article>)}</div>
-            <p className="projects-footnote">The first four project repository links are available on GitHub. The AI projects are still in development; no live demos are listed.</p>
+            <p className="projects-footnote">MachineGuard AI is a private repository — code walkthrough available on request. The next four project links open public GitHub repositories. The AI concepts are still in development; no live demos are listed.</p>
           </div>
         </section>
 
@@ -478,7 +498,7 @@ function App() {
         </section>
 
         <section className="section about-section section-anchor" id="about">
-          <div className="container about-grid"><div className="about-photo-wrap" data-reveal><ProfilePhoto /><div className="photo-side-note"><span /> Professional portrait · Pune, India</div></div><div className="about-copy" data-reveal><p className="eyebrow"><span className="eyebrow-line" /> A LITTLE ABOUT ME</p><h2>A developer who enjoys <span>solving real problems.</span></h2><p>I’m a Computer Science engineering graduate and software developer based in Pune, India. My work includes Python, Django, databases, backend development, and web applications.</p><p>I have worked with software development workflows, backend systems, debugging, and application improvements. I’m also building my knowledge of LLMs, embeddings, retrieval-augmented generation, and agentic AI workflows.</p><p>My goal is straightforward: build useful, reliable software with care, and collaborate clearly from the first conversation to delivery.</p><div className="about-values"><span><Icon name="globe" size={16} /> Remote collaboration worldwide</span><span><Icon name="sparkles" size={16} /> Always learning, always practical</span></div><a className="text-link about-cta" href="#contact">Let’s talk about your project <Icon name="arrow" size={15} /></a></div></div>
+          <div className="container about-grid"><div className="about-photo-wrap" data-reveal><ProfilePhoto /><div className="photo-side-note"><span /> Professional portrait · Pune, India</div></div><div className="about-copy" data-reveal><p className="eyebrow"><span className="eyebrow-line" /> A LITTLE ABOUT ME</p><h2>A developer who enjoys <span>solving real problems.</span></h2><p>I’m a 2026 B.Tech Computer Science graduate and full-stack developer based in Pune, India. At Markytics.AI I delivered 100+ tracked production tasks across a Django quality/production management system and a FastAPI + PostgreSQL telemetry monitoring platform using Docker, Redis, RabbitMQ and Prometheus.</p><p>Before that, at QSpiders CampusConnect, I built Django applications with authentication, CRUD workflows, REST APIs and MySQL, and analysed 10,000+ records with Python, Pandas and SQL. I’m also a co-author of an IEEE ICEFEET 2026 Best Paper Award-winning paper. Client details from internships are kept general to respect confidentiality.</p><p>My goal is straightforward: build useful, reliable software with care, and collaborate clearly from the first conversation to delivery.</p><div className="about-values"><span><Icon name="globe" size={16} /> Remote collaboration worldwide</span><span><Icon name="sparkles" size={16} /> Always learning, always practical</span></div><a className="text-link about-cta" href="#contact">Let’s talk about your project <Icon name="arrow" size={15} /></a></div></div>
         </section>
 
         <section className="stack-section">
@@ -504,7 +524,7 @@ function App() {
 
       <footer className="site-footer"><div className="container"><div className="footer-main"><div className="footer-brand-block"><a className="brand" href="#home"><span className="brand-mark">S<span>.</span></span><span className="brand-name">SHREEPAD</span></a><p>Building useful digital experiences,<br />one solution at a time.</p><span className="footer-location"><Icon name="pin" size={14} /> Pune, India · Remote worldwide</span></div><div className="footer-nav-group"><h2>Explore</h2><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div></div><div className="footer-nav-group"><h2>Services</h2><div><a href="#services">Websites</a><a href="#services">Web applications</a><a href="#services">AI integrations</a><a href="#services">Python backends</a></div></div><div className="footer-nav-group footer-connect"><h2>Connect</h2><div><a href={`mailto:${email}`}>Email <Icon name="arrow" size={13} /></a><a href={github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={13} /></a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" size={13} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SHREEPAD. All rights reserved.</span><a href="#home">Back to top <Icon name="down" size={14} /></a><span>Made with care in Pune, India.</span></div></div></footer>
 
-      {selectedProject && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" ref={dialogRef}><button className="modal-close" type="button" aria-label="Close project details" ref={closeButtonRef} onClick={() => setSelectedProject(null)}>×</button><ProjectPreview type={selectedProject.visual} /><div className="modal-body"><div className="project-meta"><span>{selectedProject.kind}</span><span className={`project-status ${selectedProject.statusTone === 'planned' ? 'status-planned' : selectedProject.status === 'In development' ? 'status-progress' : ''}`}><i />{selectedProject.status}</span></div><h2 id="project-modal-title">{selectedProject.name}</h2><p>{selectedProject.details}</p>{selectedProject.plannedFeatures ? <><h3>Planned features</h3><ul className="modal-feature-list">{selectedProject.plannedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul><h3>Implemented features</h3>{selectedProject.implementedFeatures.length ? <ul className="modal-feature-list">{selectedProject.implementedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul> : <p className="planned-empty-state">None listed yet. The project is in development.</p>}</> : selectedProject.features?.length > 0 && <><h3>{selectedProject.githubUrl ? 'Implemented features' : 'Project details'}</h3><ul className="modal-feature-list">{selectedProject.features.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul></>}{selectedProject.technologies.length > 0 && <><h3>{selectedProject.plannedFeatures ? 'Planned technologies' : 'Technologies'}</h3><div className="tag-list">{selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></>}{selectedProject.githubUrl ? <a className="modal-github-link" href={selectedProject.githubUrl} target="_blank" rel="noreferrer" aria-label={`Open ${selectedProject.name} GitHub repository in a new tab`}><Icon name="github" size={16} /> View GitHub repository <Icon name="arrow" size={14} /></a> : <p className="modal-link-note">This project is in development; no GitHub or live demo link is available yet.</p>}</div></section></div>}
+      {selectedProject && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" ref={dialogRef}><button className="modal-close" type="button" aria-label="Close project details" ref={closeButtonRef} onClick={() => setSelectedProject(null)}>×</button><ProjectPreview type={selectedProject.visual} /><div className="modal-body"><div className="project-meta"><span>{selectedProject.kind}</span><span className={`project-status ${selectedProject.statusTone === 'planned' ? 'status-planned' : selectedProject.status === 'In development' ? 'status-progress' : ''}`}><i />{selectedProject.status}</span></div><h2 id="project-modal-title">{selectedProject.name}</h2><p>{selectedProject.details}</p>{selectedProject.plannedFeatures ? <><h3>Planned features</h3><ul className="modal-feature-list">{selectedProject.plannedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul><h3>Implemented features</h3>{selectedProject.implementedFeatures.length ? <ul className="modal-feature-list">{selectedProject.implementedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul> : <p className="planned-empty-state">None listed yet. The project is in development.</p>}</> : selectedProject.features?.length > 0 && <><h3>{selectedProject.githubUrl ? 'Implemented features' : 'Project details'}</h3><ul className="modal-feature-list">{selectedProject.features.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul></>}{selectedProject.technologies.length > 0 && <><h3>{selectedProject.plannedFeatures ? 'Planned technologies' : 'Technologies'}</h3><div className="tag-list">{selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></>}{selectedProject.githubUrl ? <a className="modal-github-link" href={selectedProject.githubUrl} target="_blank" rel="noreferrer" aria-label={`Open ${selectedProject.name} GitHub repository in a new tab`}><Icon name="github" size={16} /> View GitHub repository <Icon name="arrow" size={14} /></a> : <p className="modal-link-note">{selectedProject.status === 'Private repo' ? 'Private repository — code walkthrough available on request.' : 'This project is in development; no GitHub or live demo link is available yet.'}</p>}</div></section></div>}
     </>
   );
 }
