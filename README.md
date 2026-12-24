@@ -29,3 +29,8 @@ The professional portrait is served from `public/images/profile.jpg`, and the re
 ## Live site
 
 https://shreepad-portfolio.vercel.app/
+
+## Screenshots
+_Coming soon._
+
+> Note: this is the freelance portfolio. The job-focused portfolio lives in the `portfolio` repo (https://shreepadsharnarthi.vercel.app/).
