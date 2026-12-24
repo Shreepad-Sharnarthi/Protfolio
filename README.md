@@ -25,3 +25,7 @@ The production output is written to `dist/`. The included `vercel.json` configur
 The form validates required fields in the browser and opens a prefilled email draft addressed to `sharnarthim@gmail.com`. The site does not send or store form submissions. A backend or form service can be connected later if desired.
 
 The professional portrait is served from `public/images/profile.jpg`, and the resume PDF is served from `public/resume.pdf`. Replace either file at the same path to update the public portfolio assets.
+
+## Live site
+
+https://shreepad-portfolio.vercel.app/
