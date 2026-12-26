@@ -48,36 +48,41 @@ const services = [
 const projects = [
   {
     id: 'machineguard-ai',
-    name: 'MachineGuard AI — Industrial Monitoring Platform',
-    kind: 'Full-stack project',
-    status: 'Private repo',
-    description: 'Async FastAPI backend with PostgreSQL, Alembic migrations and automated tests, plus a React frontend for industrial machine monitoring.',
-    details: 'A production-style monitoring platform: modular async FastAPI services, SQLAlchemy 2.0 with asyncpg, Pydantic v2 validation, machine CRUD and health-check APIs, and a React monitoring interface. The repository is private; code walkthrough available on request.',
+    name: 'MachineGuard AI — Predictive Maintenance Platform',
+    kind: 'Live full-stack ML project',
+    status: 'Live demo',
+    description: 'Predictive maintenance platform serving a trained NASA C-MAPSS model — RUL RMSE 15.0 cycles, anomaly F1 0.94 — with a live fault-injection simulator.',
+    details: 'FastAPI + React + PostgreSQL platform with a trained NASA C-MAPSS turbofan model: 212 leakage-tested rolling/lag/trend features, gradient-boosting remaining-useful-life prediction (RMSE 15.0 cycles on the official test set) and Isolation Forest anomaly detection (F1 0.94). Includes a live fault-injection sensor simulator, train-on-startup model lifecycle, SQLAlchemy persistence for readings/predictions/alerts, and GitHub Actions CI. Code is public on GitHub.',
     features: [
-      'Async FastAPI backend with modular structure and Alembic database migrations',
-      'Machine CRUD REST APIs and health-check endpoints with Pydantic v2 validation',
-      'PostgreSQL data layer using SQLAlchemy 2.0 and asyncpg',
-      'Automated test coverage for core API behaviour',
-      'React frontend for machine monitoring',
+      'Trained NASA C-MAPSS model: RUL RMSE 15.0 cycles, anomaly detection F1 0.94',
+      '212 leakage-tested rolling, lag and trend features; engine-level train/validation splits',
+      'Live fault-injection simulator dashboard with health scores and alerts',
+      'FastAPI model-serving endpoints with train-on-startup lifecycle and PostgreSQL persistence',
+      'GitHub Actions CI: backend tests, ML tests and frontend build on every push',
     ],
-    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React'],
+    technologies: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'scikit-learn', 'SQLAlchemy', 'Docker'],
+    liveUrl: 'https://machineguard-dashboard.onrender.com',
+    apiDocsUrl: 'https://machineguard-ai-vocy.onrender.com/docs',
+    githubUrl: 'https://github.com/Shreepad-Sharnarthi/MachineGuard-AI',
     visual: 'reporting',
   },
   {
     id: 'hr-analytics-employee-management',
-    name: 'HR Analytics & Employee Management System',
-    kind: 'GitHub repository',
-    status: 'GitHub',
-    description: 'A Django employee management system with permission-controlled record workflows, a searchable analytics dashboard, CSV data exchange, and a REST API.',
-    details: 'The application combines employee record management with workforce summaries, validated CSV import and export, and authenticated web and API access.',
+    name: 'HR Analytics / HRMS — Employee Management System',
+    kind: 'Live full-stack project',
+    status: 'Live demo',
+    description: 'Full HRMS with role-based access, attendance, payroll workflow, recruitment pipeline and analytics. Demo login: demo / demo1234 (also manager, employee).',
+    details: 'A complete HR management system built with Django and Django REST Framework: HR Admin / Manager / Employee roles with self-service, attendance with late and leave integration, a Decimal payroll workflow (draft to approved to paid) with payslips, a recruitment ATS pipeline with validated stage transitions, audit log and in-app notifications, and Chart.js analytics. 81 automated tests. Try the live demo — logins: demo, manager or employee, password demo1234.',
     features: [
-      'Create, edit, search, sort, and remove employee records with validated forms and permission checks',
-      'View paginated employee records and dashboard totals for headcount, departments, and salary',
-      'Explore department and employment-status charts',
-      'Import and export employee data as CSV, with invalid import rows reported',
-      'Use authenticated REST endpoints for employee CRUD, search, ordering, and aggregate statistics',
+      'Role-based access + employee self-service (HR Admin / Manager / Employee)',
+      'Attendance check-in/out with late calculation and approved-leave integration',
+      'Decimal payroll workflow (draft → approved → paid) with print-friendly payslips',
+      'Recruitment pipeline with validated stage transitions and funnel analytics',
+      'Signal-based audit log, in-app notifications and 81 automated tests',
     ],
-    technologies: ['Python', 'Django', 'Django REST Framework', 'Pandas', 'Bootstrap 5', 'Chart.js', 'SQLite'],
+    technologies: ['Python', 'Django', 'Django REST Framework', 'Chart.js', 'Pandas', 'Bootstrap 5'],
+    liveUrl: 'https://hr-analytics-employee-management.onrender.com/',
+    demoNote: 'Demo login: demo / demo1234 · manager / demo1234 · employee / demo1234',
     githubUrl: 'https://github.com/Shreepad-Sharnarthi/HR-Analytics-Employee-Management-System',
     visual: 'employee',
   },
@@ -481,13 +486,15 @@ function App() {
                 {project.githubUrl && <span className="project-tech-label">TECH STACK</span>}
                 {project.plannedFeatures && <span className="project-tech-label">PLANNED TECHNOLOGIES</span>}
                 {project.technologies.length > 0 && <div className="tag-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>}
+                {project.demoNote && <p className="planned-scope-note">{project.demoNote}</p>}
                 <div className="project-card-actions">
                   <button className="project-detail-link" type="button" onClick={() => openProject(project)}>View details <Icon name="arrow" size={15} /></button>
+                  {project.liveUrl && <a className="project-github-link" href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} live demo`}>Live demo <Icon name="arrow" size={14} /></a>}
                   {project.githubUrl && <a className="project-github-link" href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} on GitHub`}>GitHub <Icon name="github" size={14} /></a>}
                 </div>
               </div>
             </article>)}</div>
-            <p className="projects-footnote">MachineGuard AI is a private repository — code walkthrough available on request. The next four project links open public GitHub repositories. The AI concepts are still in development; no live demos are listed.</p>
+            <p className="projects-footnote">MachineGuard AI and HR Analytics / HRMS are live — open the demos above (free-tier hosting may take ~50 seconds to wake). All project code links open public GitHub repositories. The AI concepts are still in development.</p>
           </div>
         </section>
 
@@ -524,7 +531,7 @@ function App() {
 
       <footer className="site-footer"><div className="container"><div className="footer-main"><div className="footer-brand-block"><a className="brand" href="#home"><span className="brand-mark">S<span>.</span></span><span className="brand-name">SHREEPAD</span></a><p>Building useful digital experiences,<br />one solution at a time.</p><span className="footer-location"><Icon name="pin" size={14} /> Pune, India · Remote worldwide</span></div><div className="footer-nav-group"><h2>Explore</h2><div>{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</div></div><div className="footer-nav-group"><h2>Services</h2><div><a href="#services">Websites</a><a href="#services">Web applications</a><a href="#services">AI integrations</a><a href="#services">Python backends</a></div></div><div className="footer-nav-group footer-connect"><h2>Connect</h2><div><a href={`mailto:${email}`}>Email <Icon name="arrow" size={13} /></a><a href={github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={13} /></a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" size={13} /></a></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SHREEPAD. All rights reserved.</span><a href="#home">Back to top <Icon name="down" size={14} /></a><span>Made with care in Pune, India.</span></div></div></footer>
 
-      {selectedProject && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" ref={dialogRef}><button className="modal-close" type="button" aria-label="Close project details" ref={closeButtonRef} onClick={() => setSelectedProject(null)}>×</button><ProjectPreview type={selectedProject.visual} /><div className="modal-body"><div className="project-meta"><span>{selectedProject.kind}</span><span className={`project-status ${selectedProject.statusTone === 'planned' ? 'status-planned' : selectedProject.status === 'In development' ? 'status-progress' : ''}`}><i />{selectedProject.status}</span></div><h2 id="project-modal-title">{selectedProject.name}</h2><p>{selectedProject.details}</p>{selectedProject.plannedFeatures ? <><h3>Planned features</h3><ul className="modal-feature-list">{selectedProject.plannedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul><h3>Implemented features</h3>{selectedProject.implementedFeatures.length ? <ul className="modal-feature-list">{selectedProject.implementedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul> : <p className="planned-empty-state">None listed yet. The project is in development.</p>}</> : selectedProject.features?.length > 0 && <><h3>{selectedProject.githubUrl ? 'Implemented features' : 'Project details'}</h3><ul className="modal-feature-list">{selectedProject.features.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul></>}{selectedProject.technologies.length > 0 && <><h3>{selectedProject.plannedFeatures ? 'Planned technologies' : 'Technologies'}</h3><div className="tag-list">{selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></>}{selectedProject.githubUrl ? <a className="modal-github-link" href={selectedProject.githubUrl} target="_blank" rel="noreferrer" aria-label={`Open ${selectedProject.name} GitHub repository in a new tab`}><Icon name="github" size={16} /> View GitHub repository <Icon name="arrow" size={14} /></a> : <p className="modal-link-note">{selectedProject.status === 'Private repo' ? 'Private repository — code walkthrough available on request.' : 'This project is in development; no GitHub or live demo link is available yet.'}</p>}</div></section></div>}
+      {selectedProject && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedProject(null); }}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" ref={dialogRef}><button className="modal-close" type="button" aria-label="Close project details" ref={closeButtonRef} onClick={() => setSelectedProject(null)}>×</button><ProjectPreview type={selectedProject.visual} /><div className="modal-body"><div className="project-meta"><span>{selectedProject.kind}</span><span className={`project-status ${selectedProject.statusTone === 'planned' ? 'status-planned' : selectedProject.status === 'In development' ? 'status-progress' : ''}`}><i />{selectedProject.status}</span></div><h2 id="project-modal-title">{selectedProject.name}</h2><p>{selectedProject.details}</p>{selectedProject.plannedFeatures ? <><h3>Planned features</h3><ul className="modal-feature-list">{selectedProject.plannedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul><h3>Implemented features</h3>{selectedProject.implementedFeatures.length ? <ul className="modal-feature-list">{selectedProject.implementedFeatures.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul> : <p className="planned-empty-state">None listed yet. The project is in development.</p>}</> : selectedProject.features?.length > 0 && <><h3>{selectedProject.githubUrl ? 'Implemented features' : 'Project details'}</h3><ul className="modal-feature-list">{selectedProject.features.map((feature) => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul></>}{selectedProject.technologies.length > 0 && <><h3>{selectedProject.plannedFeatures ? 'Planned technologies' : 'Technologies'}</h3><div className="tag-list">{selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></>}{selectedProject.demoNote && <p className="modal-link-note">{selectedProject.demoNote}</p>}{selectedProject.liveUrl && <a className="modal-github-link" href={selectedProject.liveUrl} target="_blank" rel="noreferrer" aria-label={`Open ${selectedProject.name} live demo in a new tab`}>Open live demo <Icon name="arrow" size={14} /></a>}{selectedProject.apiDocsUrl && <a className="modal-github-link" href={selectedProject.apiDocsUrl} target="_blank" rel="noreferrer" aria-label={`Open ${selectedProject.name} API documentation in a new tab`}>API documentation <Icon name="arrow" size={14} /></a>}{selectedProject.githubUrl ? <a className="modal-github-link" href={selectedProject.githubUrl} target="_blank" rel="noreferrer" aria-label={`Open ${selectedProject.name} GitHub repository in a new tab`}><Icon name="github" size={16} /> View GitHub repository <Icon name="arrow" size={14} /></a> : <p className="modal-link-note">This project is in development; no GitHub or live demo link is available yet.</p>}</div></section></div>}
     </>
   );
 }
